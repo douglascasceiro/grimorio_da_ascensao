@@ -1,0 +1,4 @@
+[mcp_servers.laravel-boost]
+command = "wsl.exe"
+args = ["/home/dougl/.config/herd-lite/bin/php", "/home/dougl/desenvolvimento/grimorio_da_ascensao/api_grimorio_da_ascensao/artisan", "boost:mcp"]
+cwd = "/home/dougl/desenvolvimento/grimorio_da_ascensao/api_grimorio_da_ascensao"

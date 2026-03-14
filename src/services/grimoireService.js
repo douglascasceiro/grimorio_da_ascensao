@@ -2,12 +2,13 @@ import {
   addDoc,
   collection,
   doc,
-  getDocs,
   limit,
+  onSnapshot,
   orderBy,
   query,
   serverTimestamp,
-  updateDoc
+  updateDoc,
+  where
 } from "firebase/firestore";
 import { db } from "../config/firebase";
 
@@ -27,24 +28,42 @@ function validateTitle(title) {
   }
 }
 
-export async function listGrimoires({ pageSize = 20 } = {}) {
-  const q = query(
+export function subscribeToGrimoires({
+  pageSize = 20,
+  status = "todos",
+  onData,
+  onError
+} = {}) {
+  const clauses = [
     collection(db, COLLECTION),
     orderBy("createdAt", "desc"),
     limit(pageSize)
+  ];
+
+  if (status !== "todos") {
+    clauses.push(where("status", "==", status));
+  }
+
+  const q = query(...clauses);
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const data = snapshot.docs.map((docSnap) => {
+        const docData = docSnap.data();
+        return {
+          id: docSnap.id,
+          title: docData.title ?? "",
+          status: docData.status ?? "ativo",
+          createdAt: docData.createdAt?.toDate?.() ?? null
+        };
+      });
+      onData?.(data);
+    },
+    (err) => {
+      onError?.(err);
+    }
   );
-
-  const snapshot = await getDocs(q);
-
-  return snapshot.docs.map((docSnap) => {
-    const data = docSnap.data();
-    return {
-      id: docSnap.id,
-      title: data.title ?? "",
-      status: data.status ?? "ativo",
-      createdAt: data.createdAt?.toDate?.() ?? null
-    };
-  });
 }
 
 export async function createGrimoire({ title }) {

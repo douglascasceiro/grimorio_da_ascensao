@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Space+Grotesk:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Space+Grotesk:wght@400;600&family=Spline+Sans:wght@400;600;700&display=swap");
 
 :root {
   color-scheme: light;
@@ -18,7 +18,8 @@
 body {
   margin: 0;
   font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
-  background: radial-gradient(circle at 10% 10%, #f8e9d2, transparent 45%),
+  background:
+    radial-gradient(circle at 10% 10%, #f8e9d2, transparent 45%),
     linear-gradient(140deg, #f5f0e6 0%, #f2e6d8 50%, #efe0cc 100%);
   color: var(--ink);
 }
@@ -73,7 +74,8 @@ label {
   margin-bottom: 8px;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
@@ -81,6 +83,7 @@ input {
   font-size: 15px;
   margin-bottom: 12px;
   font-family: inherit;
+  background: #fff;
 }
 
 button {
@@ -92,8 +95,7 @@ button {
   color: #fffaf2;
   cursor: pointer;
   font-weight: 600;
-  transition: transform 150ms ease, box-shadow 150ms ease;
-  box-shadow: 0 10px 20px rgba(208, 111, 49, 0.28);
+  transition: transform 150ms ease;
 }
 
 button:hover {
@@ -163,6 +165,62 @@ button.ghost {
   border: 1px solid rgba(33, 91, 85, 0.2);
 }
 
+.summary {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.summary div {
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 120px;
+}
+
+.summary span {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-2);
+}
+
+.summary strong {
+  font-size: 20px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.filters {
+  margin-top: 8px;
+  max-width: 180px;
+}
+
+.user-bar {
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -192,4 +250,779 @@ button.ghost {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .filters {
+    max-width: 100%;
+  }
+
+  .user-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.login-arcana {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #1a1022;
+  color: #f8fafc;
+  font-family: "Spline Sans", "Trebuchet MS", sans-serif;
+}
+
+.login-arcana__frame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 1100px;
+  position: relative;
+  padding: 48px 24px 80px;
+  overflow: hidden;
+}
+
+.login-arcana__background {
+  position: absolute;
+  left: -98px;
+  top: -287px;
+  width: 585px;
+  height: 1722px;
+  border-radius: 999px;
+  opacity: 0.6;
+  background: radial-gradient(
+    circle at center,
+    rgba(146, 19, 236, 0.2) 0%,
+    rgba(146, 19, 236, 0) 70%
+  );
+}
+
+.login-arcana__footer {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  font-size: 12px;
+  color: #475569;
+}
+
+.login-arcana__footer-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-arcana__footer-icon {
+  width: 9px;
+  height: 12px;
+}
+
+.login-arcana__particle {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.login-arcana__particle--a {
+  width: 4px;
+  height: 4px;
+  background: #9213ec;
+  opacity: 0.4;
+  left: 98px;
+  top: 287px;
+}
+
+.login-arcana__particle--b {
+  width: 8px;
+  height: 8px;
+  background: #9213ec;
+  opacity: 0.2;
+  right: 98px;
+  top: 382px;
+}
+
+.login-arcana__particle--c {
+  width: 6px;
+  height: 6px;
+  background: rgba(146, 19, 236, 0.6);
+  opacity: 0.3;
+  left: 50%;
+  bottom: 287px;
+  transform: translateX(-50%);
+}
+
+.login-arcana__particle--d {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  right: 40px;
+  top: 40px;
+}
+
+.login-arcana__header {
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-arcana__logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  background: rgba(146, 19, 236, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.login-arcana__logo-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  box-shadow: 0 0 20px 2px rgba(146, 19, 236, 0.4);
+}
+
+.login-arcana__logo-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.login-arcana__header h1 {
+  font-size: 36px;
+  line-height: 40px;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(146, 19, 236, 0.6);
+}
+
+.login-arcana__header h1 span {
+  display: block;
+}
+
+.login-arcana__header p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #94a3b8;
+  margin: 16px 0 0;
+}
+
+.login-arcana__portal {
+  margin: 0 auto 32px;
+  width: 256px;
+  height: 256px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.login-arcana__portal-card {
+  width: 192px;
+  height: 192px;
+  border-radius: 16px;
+  border: 1px solid rgba(146, 19, 236, 0.2);
+  transform: rotate(3deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.login-arcana__portal-card-image {
+  position: absolute;
+  inset: 0;
+  background: url("https://www.figma.com/api/mcp/asset/d11e16c6-1d27-454c-a9a8-a7af8a033ab1")
+    center / cover;
+  opacity: 0.9;
+}
+
+.login-arcana__portal-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px dashed rgba(146, 19, 236, 0.4);
+  opacity: 0.5;
+}
+
+.login-arcana__portal-ring-inner {
+  position: absolute;
+  inset: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 19, 236, 0.2);
+}
+
+.login-arcana__portal-crystal {
+  position: absolute;
+  top: -16px;
+  right: -8px;
+  width: 25px;
+  height: 23px;
+}
+
+.login-arcana__portal-crystal-2 {
+  position: absolute;
+  bottom: 16px;
+  left: -24px;
+  width: 30px;
+  height: 28px;
+}
+
+.login-arcana__actions {
+  display: grid;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-arcana__group {
+  display: grid;
+  gap: 12px;
+}
+
+.login-arcana__subgroup {
+  display: grid;
+  gap: 8px;
+  overflow: hidden;
+  transition:
+    max-height 200ms ease,
+    opacity 200ms ease,
+    transform 200ms ease;
+  transform-origin: top;
+}
+
+.login-arcana__subgroup.is-closed {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.login-arcana__subgroup.is-open {
+  max-height: 200px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.login-arcana__primary {
+  height: 56px;
+  border-radius: 12px;
+  background: #9213ec;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-arcana__primary img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.login-arcana__secondary {
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(46, 32, 58, 0.4);
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  color: #f1f5f9;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.login-arcana__social,
+.login-arcana__ghost {
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.login-arcana__social {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.login-arcana__social img {
+  width: 20px;
+  height: 20px;
+}
+
+.login-arcana__ghost {
+  background: rgba(46, 32, 58, 0.4);
+  border: 1px solid rgba(146, 19, 236, 0.2);
+  color: #e2e8f0;
+}
+
+.login-arcana__ghost img {
+  width: 15px;
+  height: 12px;
+}
+
+.login-arcana__link {
+  background: transparent;
+  color: #94a3b8;
+  font-size: 14px;
+  letter-spacing: 0;
+  padding: 8px 0;
+}
+
+.login-arcana__error {
+  background: rgba(255, 0, 76, 0.12);
+  border: 1px solid rgba(255, 0, 76, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .login-arcana {
+    align-items: center;
+  }
+}
+
+.signup-email {
+  min-height: 100vh;
+  background: #1a1022;
+  color: #f1f5f9;
+  font-family: "Spline Sans", "Trebuchet MS", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.signup-email__frame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 905px;
+  position: relative;
+  padding: 0 0 48px;
+  overflow: hidden;
+  background: radial-gradient(
+    110px 110px at 50% -181px,
+    rgba(146, 19, 236, 0.15) 0%,
+    rgba(86, 18, 135, 0.575) 35%,
+    rgba(56, 17, 85, 0.7875) 52.5%,
+    rgba(41, 16, 59, 0.89375) 61.25%,
+    rgba(26, 16, 34, 1) 70%
+  );
+}
+
+.signup-email__overlay {
+  position: absolute;
+  top: 80px;
+  right: -80px;
+  width: 256px;
+  height: 256px;
+  background: rgba(146, 19, 236, 0.05);
+  filter: blur(50px);
+  border-radius: 999px;
+}
+
+.signup-email__overlay--left {
+  top: auto;
+  bottom: 80px;
+  left: -80px;
+  right: auto;
+}
+
+.signup-email__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+
+.signup-email__back {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-email__back img {
+  width: 16px;
+  height: 16px;
+}
+
+.signup-email__title {
+  flex: 1;
+  text-align: center;
+  padding-right: 48px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.27px;
+}
+
+.signup-email__header {
+  text-align: center;
+  padding: 24px 24px 0;
+}
+
+.signup-email__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: rgba(146, 19, 236, 0.2);
+  box-shadow: 0 0 20px rgba(146, 19, 236, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-email__icon img {
+  width: 33px;
+  height: 29px;
+}
+
+.signup-email__header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 37.5px;
+  font-weight: 700;
+  letter-spacing: -0.75px;
+}
+
+.signup-email__header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.signup-email__form {
+  padding: 16px 24px 0;
+  display: grid;
+  gap: 12px;
+}
+
+.signup-email__label {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.signup-email__strength {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 4px 0 0;
+}
+
+.signup-email__field {
+  display: flex;
+  align-items: stretch;
+}
+
+.signup-email__field input {
+  flex: 1;
+  height: 56px;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  background: rgba(146, 19, 236, 0.1);
+  color: #e2e8f0;
+  padding: 0 16px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.signup-email__field input::placeholder {
+  color: #64748b;
+}
+
+.signup-email__field-icon {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  background: rgba(146, 19, 236, 0.1);
+}
+
+.signup-email__field-icon img {
+  max-width: 20px;
+  max-height: 20px;
+}
+
+.signup-email__submit {
+  margin-top: 20px;
+  height: 56px;
+  border-radius: 12px;
+  background: #9213ec;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.signup-email__submit img {
+  width: 20px;
+  height: 18px;
+}
+
+.signup-email__terms {
+  padding: 24px 24px 0;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  line-height: 19.5px;
+}
+
+.signup-email__terms span {
+  color: rgba(146, 19, 236, 0.8);
+  text-decoration: underline;
+  text-decoration-color: rgba(146, 19, 236, 0.3);
+}
+
+.signup-email__error {
+  margin-top: 8px;
+  background: rgba(255, 0, 76, 0.12);
+  border: 1px solid rgba(255, 0, 76, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.signup-email__gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 128px;
+  background: linear-gradient(
+    to top,
+    rgba(146, 19, 236, 0.1),
+    rgba(146, 19, 236, 0)
+  );
+}
+
+.login-email {
+  min-height: 100vh;
+  background: #1a1022;
+  color: #f1f5f9;
+  font-family: "Spline Sans", "Trebuchet MS", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.login-email__frame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  position: relative;
+  padding: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #1a1022;
+}
+
+.login-email__overlay--main {
+  position: absolute;
+  inset: -10% -10% 70% 70%;
+  background: rgba(146, 19, 236, 0.1);
+  filter: blur(60px);
+  border-radius: 999px;
+}
+
+.login-email__overlay--bottom {
+  position: absolute;
+  left: -5%;
+  right: 75%;
+  top: 75%;
+  bottom: -5%;
+  background: rgba(146, 19, 236, 0.05);
+  filter: blur(50px);
+  border-radius: 999px;
+}
+
+.login-email__top {
+  padding: 16px 16px 12px;
+}
+
+.login-email__back {
+  background: transparent;
+  padding: 0;
+  border-radius: 999px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-email__back img {
+  width: 16px;
+  height: 16px;
+}
+
+.login-email__header {
+  padding: 24px 16px 12px;
+}
+
+.login-email__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: rgba(146, 19, 236, 0.2);
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  box-shadow: 0 0 15px rgba(146, 19, 236, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.login-email__icon img {
+  width: 29px;
+  height: 26px;
+}
+
+.login-email__header h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.login-email__header p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.login-email__form {
+  padding: 12px 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.login-email__label {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-email__field {
+  display: flex;
+  align-items: stretch;
+}
+
+.login-email__field input {
+  flex: 1;
+  height: 56px;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  border-right: none;
+  background: rgba(146, 19, 236, 0.1);
+  color: rgba(146, 19, 236, 0.4);
+  padding: 0 16px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.login-email__field input::placeholder {
+  color: rgba(146, 19, 236, 0.4);
+}
+
+.login-email__field-icon {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(146, 19, 236, 0.3);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  background: rgba(146, 19, 236, 0.1);
+}
+
+.login-email__field-icon img {
+  max-width: 22px;
+  max-height: 20px;
+}
+
+.login-email__forgot {
+  background: transparent;
+  color: #9213ec;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 4px;
+  justify-self: end;
+}
+
+.login-email__submit {
+  height: 56px;
+  border-radius: 12px;
+  background: #9213ec;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-email__submit img {
+  width: 21px;
+  height: 21px;
+}
+
+.login-email__error {
+  background: rgba(255, 0, 76, 0.12);
+  border: 1px solid rgba(255, 0, 76, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.login-email__footer {
+  padding: 32px;
+  text-align: center;
+  color: rgba(146, 19, 236, 0.4);
+  display: grid;
+  gap: 8px;
+}
+
+.login-email__footer button {
+  background: transparent;
+  color: #9213ec;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.login-email__gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  opacity: 0.3;
+  background: linear-gradient(
+    to right,
+    rgba(146, 19, 236, 0),
+    #9213ec,
+    rgba(146, 19, 236, 0)
+  );
 }
